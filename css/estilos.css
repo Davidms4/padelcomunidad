@@ -14,6 +14,8 @@
     --color-exito: light-dark(#047857, #6ee7b7);
     --color-exito-tenue: light-dark(#ecfdf5, #022c22);
     --color-foco: light-dark(#635166, #bea9c0);
+    --color-peligro: light-dark(#94a3b8, #bea9c0);
+    --color-sobre-peligro: light-dark(#6ee7b7, #6ee7b7);
     --paso-menos-1: clamp(0.8333rem, 0.8111rem + 0.099vw, 0.9rem);
     --paso-0: clamp(1rem, 0.9583rem + 0.185vw, 1.125rem);
     --paso-1: clamp(1.2rem, 1.1312rem + 0.306vw, 1.4063rem);
@@ -209,6 +211,33 @@
     background-color: var(--color-superficie);
     color: var(--color-texto);
   }
+  textarea {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    font-family: var(--fuente-base);
+    font-size: var(--paso-0);
+    accent-color: var(--color-acento);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+  }
+  form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  button {
+    min-block-size: 2.75rem;
+    min-inline-size: 2.75rem;
+    font-family: var(--fuente-base);
+    font-size: var(--paso-0);
+    accent-color: var(--color-acento);
+    border: 1px solid var(--color-borde-control);
+    border-radius: var(--radio-control);
+    background-color: var(--color-superficie);
+    color: var(--color-texto);
+  }
 }
 @layer layout {
   .contenedor {
@@ -346,6 +375,12 @@
   }
   .boton--secundario:hover {
     background-color: var(--color-acento-tenue);
+  }
+  .boton--peligro {
+    background-color: var(--color-peligro);
+  }
+  .boton--peligro:hover {
+    color: var(--color-sobre-peligro);
   }
 }
 @layer components {

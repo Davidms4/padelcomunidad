@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Incidencias · Pádel Las Dunas</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="cabecera__interior contenedor">
+      <a class="cabecera__marca" href="index.html">Pádel Las Dunas</a>
+
+      <nav class="menu" aria-label="Principal">
+        <ul class="menu__lista">
+          <li>
+            <a class="menu__enlace" href="index.html" aria-current="page">Turnos</a>
+          </li>
+          <li>
+            <a class="menu__enlace" href="mis-turnos.html">Mis turnos</a>
+          </li>
+          <li>
+            <a class="menu__enlace" href="normas.html">Normas</a>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido" class="contenedor">
+    <h1>Comunicar una incidencias</h1><br><br>
+    <p>Reportenos su incidencia</p><br><br>
+
+    <form action="incidencias.html">
+        <fieldset>
+            <legend>Tipo de incidencia</legend>
+            <label id="incidencia"></label>
+
+            <label for="estado">Estado de la pista</label>
+            <input type="radio" id="estado" name="incidencia">
+
+            <label for="iluminacion">Iluminacion o acceso</label>
+            <input type="radio" id="iluminacion" name="incidencia">
+
+            <label for="reserva">Reserva o pago</label>
+            <input type="radio" id="reserva" name="incidencia">
+
+            <label for="queja">Queja de convivencia</label>
+            <input type="radio" id="queja" name="incidencia">
+        </fieldset>
+
+        <label for="pista">Pista afectada</label>
+        <input type="text" id="pista" name="pista">
+
+        <label for="fecha">Fecha</label>
+        <input type="date" id="fecha" name="fecha">
+
+        <label for="descripcion">Descripcion</label>
+        <textarea name="descripcion" id="descripcion"></textarea>
+
+        <label for="correo">Correo para la respuesta</label>
+        <input type="email" id="correo" name="correo">
+
+        <fieldset>
+            <legend>Privacidad</legend>
+            <label for="privacidad">Aceptar terminos y condiciones</label>
+            <input type="checkbox" id="privacidad" name="privacidad" required>
+        </fieldset>
+
+        <button type="submit">Enviar</button>
+        <button type="reset" class="boton--peligro">Borrar formulario</button>
+    </form>
+    <br><br>
+  </main>
+
+  <footer class="pie">
+    <div class="pie__interior contenedor">
+      <address class="pie__datos">
+        Comunidad de Propietarios Conjunto Residencial Las Dunas · CIF H-00000008<br>
+        Avenida de Las Dunas, 36 · 00000 Localidad Ficticia<br>
+        <a href="mailto:administracion@lasdunas.example">
+          administracion@lasdunas.example
+        </a>
+      </address>
+
+      <nav aria-label="Legal">
+        <ul class="pie__enlaces">
+          <li><a href="aviso-legal.html">Aviso legal</a></li>
+          <li><a href="privacidad.html">Privacidad</a></li>
+          <li><a href="normas.html">Normas de uso</a></li>
+          <li><a href="incidencia.html">Incidencias</a></li>
+        </ul>
+      </nav>
+
+      <p class="pie__nota">
+        <small>Proyecto académico ficticio · DIW 0615 · 2.º DAW</small>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
