@@ -1,61 +1,87 @@
-# PádelComunidad 2.0 · Plantilla de partida
+# PádelComunidad · Las Dunas
 
-Proyecto integrador de **Diseño de Interfaces Web (0615) · 2.º DAW**.
-Todo el alumnado parte de esta plantilla, use o no Figma.
+Proyecto de Diseño de Interfaces Web (0615), 2.º DAW.
+Autor: David Marimón Sarmiento.
 
-## Puesta en marcha (2 minutos)
+Interfaz de reservas de una pista de pádel para la comunidad
+Las Dunas. Realizado mediante la Ruta B: VS Code, HTML y SCSS.
 
-Requisitos: **Node.js 12.22 o superior** y **VS Code**. Compruébalo con `node -v` y `npm -v`.
+Es un prototipo estático: no guarda reservas ni procesa pagos reales.
 
-Las dependencias (Sass y Stylelint) ya vienen dentro de la carpeta `node_modules`: **no hace falta ejecutar `npm install`** ni tener conexión a internet.
+## Puesta en marcha
+
+Necesitas Node.js y npm. Comprueba su instalación con:
 
 ```bash
-npm run dev        # compila scss/ → css/estilos.css y vigila cambios
+node -v
+npm -v
 ```
 
-Abre `guia.html` con **Live Preview** (clic derecho → *Show Preview*) o con tu navegador.
-Al abrir la carpeta, VS Code te propondrá las extensiones recomendadas: acéptalas.
+Si faltan las dependencias del proyecto, ejecuta:
 
-| Script | Qué hace |
+```bash
+npm install
+```
+
+Para compilar los estilos y comprobar el SCSS:
+
+```bash
+npm run check
+```
+
+Abre index.html en el navegador o mediante Live Preview.
+Para consultar los componentes y los tokens, abre guia.html.
+
+| Comando | Función |
 | --- | --- |
-| `npm run dev` | Compila en modo vigilancia mientras trabajas |
+| `npm run dev` | Compila los estilos y vigila los cambios |
 | `npm run build` | Compila una vez |
-| `npm run lint` | Revisa el SCSS con las reglas del proyecto |
-| `npm run check` | `build` + `lint`. **Debe terminar sin errores antes de cada commit** |
+| `npm run lint` | Comprueba las reglas de Stylelint |
+| `npm run check` | Ejecuta la compilación y Stylelint |
 
-## Estructura
+## Organización
 
-```text
-scss/
-├── main.scss          Hoja maestra: solo @use, en orden
-├── _capas.scss        Orden de la cascada con @layer
-├── abstracts/         No genera CSS: tokens, funciones, mixins, verificador de contraste
-│   └── _tokens.scss   ← ÚNICA fuente de verdad del diseño. Empiezas aquí.
-├── tokens/            Convierte los tokens Sass en Custom Properties (:root) y gestiona el tema
-├── base/              Reset y estilos de etiquetas HTML (sin clases)
-├── layout/            Estructura de página (contenedor, rejillas)
-├── components/        Bloques BEM: botón (resuelto), turno (por hacer), guía
-└── utilities/         Clases de utilidad; única capa donde se permite !important
-css/estilos.css        Hoja compilada: la única que enlazan los HTML. No la edites a mano.
-guia.html              Guía de estilo viva
-docs/                  Ficha de caso, decisiones de diseño, registro de licencias
+| Ruta | Contenido |
+| --- | --- |
+| `scss/main.scss` | Entrada principal de Sass |
+| `scss/_capas.scss` | Orden de las capas de la cascada |
+| `scss/abstracts/` | Tokens Sass, funciones y mixins |
+| `scss/tokens/` | Generación de variables CSS y temas |
+| `scss/base/` | Estilos generales de las etiquetas HTML |
+| `scss/layout/` | Navegación, contenedores y distribuciones adaptables |
+| `scss/components/` | Botones, turnos y otros componentes |
+| `scss/utilities/` | Clases de utilidad |
+| `css/estilos.css` | CSS generado; no se modifica manualmente |
+| `docs/` | Decisiones, comprobaciones y evidencias |
+
+## Fase 3: diseño adaptable
+
+El diseño utiliza un enfoque Mobile-First. Las adaptaciones se
+añaden mediante el mixin desde(), con los puntos de ruptura
+md (48em), lg (64em) y xl (90em).
+
+- Menú inferior fijo en móvil y navegación en la cabecera desde md.
+- Formulario de reserva y resumen en dos columnas desde lg.
+- Rejilla de turnos que se adapta al espacio disponible.
+- Índice lateral en las páginas de lectura desde lg.
+- Tabla de Mis turnos con desplazamiento horizontal propio.
+- Tipografía fluida mediante los tokens de la plantilla.
+
+Las justificaciones se encuentran en [Decisiones de diseño](docs/decisiones.md).
+
+## Comprobaciones
+
+La plantilla incluye funciones Sass que verifican los pares
+de contraste configurados para los temas claro y oscuro.
+
+Stylelint comprueba las reglas del proyecto, incluida la prohibición
+de max-width en las media queries para mantener el enfoque Mobile-First.
+
+Antes de guardar los cambios en un commit se ejecuta:
+
+```bash
+npm run check
 ```
-
-## Reglas que comprueba la plantilla
-
-- **Contraste**: Sass detiene la compilación si un par de `$pares-contraste` no llega al mínimo, en tema claro u oscuro.
-- **Stylelint**: hexadecimales solo en `_tokens.scss`, especificidad máxima (0,2,0), nada de IDs ni `!important`, BEM, anidado ≤ 3, prohibido `@import`.
-
-## Ruta A · Vengo de Figma
-
-1. En Figma, abre el panel de **Variables** (*Local variables*).
-2. Copia cada color a `$primitivos` y cada alias a `$tema` en `scss/abstracts/_tokens.scss`.
-3. Copia tamaños de texto, espaciados y radios **en px**: la plantilla los convierte a rem.
-4. No copies código de plugins de Figma: genera posiciones absolutas y medidas fijas.
-
-## Commits
-
-Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
 
 ## Fase 3: mediciones de main
 

@@ -1,8 +1,5 @@
 # Documento de decisiones de diseño
 
-> Cada decisión: **qué** elegiste, **por qué**, y **qué alternativa descartaste**.
-> Se evalúa la justificación, no la longitud. Máximo 2 páginas en la Fase 1.
-
 ## Ruta de trabajo
 
 - [ ] Ruta A · Figma
@@ -86,9 +83,109 @@ En esta fase solo se pide diseñar el componente.
 
 He elegido VS Code y Sass con CSS propio porque puedo ver el resultado
 directamente en el navegador y aprovechar los mapas, funciones y mixins
-de la plantilla. Sass también comprueba los contrastes al compilar.
+de la plantilla. La plantilla incluye funciones Sass que comprueban los contrastes al compilar..
 
 He descartado Figma y Penpot para no mantener otro diseño aparte.
 CSS nativo permitiría hacer la interfaz, pero no aprovecharía las
 herramientas Sass de la plantilla. No uso Bootstrap ni Tailwind porque
 la práctica pide trabajar sin frameworks y crear nuestros componentes.
+
+## Decisiones por dispositivo
+
+### Enfoque Mobile-First
+
+El diseño parte de una columna para pantallas pequeñas. Las
+adaptaciones se añaden con el mixin desde() y los puntos de ruptura
+md (48em), lg (64em) y xl (90em).
+
+Se utilizan em para que los puntos de ruptura tengan en cuenta
+el tamaño de fuente inicial del navegador. Stylelint prohíbe
+max-width en las media queries para mantener el enfoque Mobile-First.
+
+### Navegación
+
+En móvil, el menú permanece fijo abajo para facilitar el acceso
+a las tres secciones principales. Los enlaces tienen una altura
+mínima de 44px y la página reserva espacio inferior para el menú.
+
+Desde md, el mismo menú se coloca en la cabecera. No se duplica
+el HTML: el orden de tabulación sigue el DOM, aunque en móvil
+el foco se desplaza visualmente desde la cabecera al menú inferior.
+Se conserva el foco visible y el enlace para saltar al contenido.
+
+### Confirmar reserva
+
+En móvil y tablet se utiliza una columna, con el resumen antes
+del formulario para revisar los datos primero.
+
+Desde lg, el formulario ocupa la columna izquierda y el resumen
+la derecha, con una proporción de 2fr y 1fr. El resumen utiliza
+position: sticky para mantenerse visible durante el desplazamiento,
+dentro de los límites de su contenedor. El orden del DOM se conserva.
+
+### Rejilla de turnos
+
+Las tarjetas utilizan auto-fill y minmax para distribuirse según
+el espacio disponible, sin necesitar puntos de ruptura específicos.
+
+El mínimo min(100%, 14rem) permite que cada tarjeta se ajuste
+al contenedor cuando la pantalla es estrecha. El uso de rem
+también permite que la rejilla se reorganice al aumentar el texto.
+
+### Páginas de lectura
+
+En móvil, el índice aparece antes del contenido. Desde lg,
+se sitúa en una columna lateral de 14rem y permanece visible
+con sticky. Desde xl, esa columna aumenta a 18rem.
+
+### Control de desbordamientos
+
+La tabla de Mis turnos está dentro de una región con desplazamiento
+horizontal, nombre accesible y acceso mediante teclado.
+
+Los correos largos pueden partirse con overflow-wrap: anywhere.
+No se ocultan los desbordamientos de toda la página mediante
+overflow-x: hidden.
+
+### Alternativa descartada
+
+Se descartó mantener el menú siempre en la parte superior en móvil.
+Esa opción mantiene próximos los elementos en el recorrido visual
+del foco, pero el menú deja de estar visible al bajar por la página.
+
+Se eligió el menú inferior fijo para mantener accesibles las
+secciones principales, asumiendo que ocupa parte del viewport.
+
+### Mediciones
+
+Las seis mediciones de Turnos y Confirmar reserva están documentadas
+en el README, con capturas en docs/medidas. Los resultados están
+entre el 59,0 % y el 81,3 %, dentro del intervalo solicitado.
+
+### Cascada y especificidad
+
+Los estilos de la reserva están dentro de la capa layout y utilizan
+clases BEM para identificar sus elementos.
+
+Por ejemplo, .reserva define una columna como diseño inicial.
+Desde lg, otra regla con el mismo selector cambia la distribución
+a dos columnas. Ambas tienen la misma especificidad y pertenecen
+a la misma capa: cuando se cumple la media query, prevalece
+la declaración que aparece después.
+
+Así adapto la distribución sin utilizar selectores más complejos
+ni recurrir a !important.
+
+### Tipografía fluida
+
+He mantenido la escala tipográfica fluida de la plantilla.
+Sass calcula un tamaño mínimo y máximo para cada paso y utiliza
+la función fluido() para generar los tokens --paso-0, --paso-1
+y los demás tamaños.
+
+Esto permite adaptar el texto al ancho de pantalla manteniendo
+una escala coherente entre el cuerpo y los títulos. Los componentes
+reutilizan esos tokens en lugar de definir tamaños independientes.
+
+He descartado utilizar un único tamaño fijo para todas las pantallas,
+porque la escala fluida aprovecha mejor el espacio disponible.
