@@ -56,3 +56,21 @@ docs/                  Ficha de caso, decisiones de diseño, registro de licenci
 ## Commits
 
 Un commit al final de cada sesión: `S01: tokens de color del caso 07`.
+
+## Fase 3: mediciones de main
+
+Mediciones realizadas en Chrome DevTools, con la página al inicio,
+calculando el área de main que intersecta con el viewport mediante
+getBoundingClientRect(). Todas están entre el 50 % y el 85 %.
+
+| Página | Viewport | Área de main | Evidencia |
+| --- | --- | --- | --- |
+| Turnos | 390 × 844 | 81,3 % | [Captura](docs/medidas/index-390.png) |
+| Turnos | 768 × 1024 | 63,7 % | [Captura](docs/medidas/index-768.png) |
+| Turnos | 1440 × 900 | 59,0 % | [Captura](docs/medidas/index-1440.png) |
+| Confirmar reserva | 390 × 844 | 81,3 % | [Captura](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 768 × 1024 | 79,5 % | [Captura](docs/medidas/reserva-768.png) |
+| Confirmar reserva | 1440 × 900 | 68,7 % | [Captura](docs/medidas/reserva-1440.png) |
+
+En móvil, este cálculo geométrico incluye la franja de main situada
+detrás del menú fijo inferior.
