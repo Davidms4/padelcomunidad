@@ -7,7 +7,7 @@
     min-block-size: 100dvh;
     padding-block-end: var(--altura-menu);
 
-    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs) + 1px);
 
     @include desde("md") {
       padding-block-end: 0;

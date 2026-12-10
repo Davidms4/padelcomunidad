@@ -1,0 +1,13 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  .justificante__datos {
+    margin-block-end: var(--espacio-s);
+
+    @include desde("md") {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      gap: var(--espacio-3xs) var(--espacio-m);
+    }
+  }
+}

@@ -56,7 +56,7 @@
   .menu__lista {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: var(--espacio-2xs);
+    gap: 0;
     padding: 0;
     margin: 0;
     list-style: none;
@@ -64,6 +64,7 @@
     @include desde("md") {
       display: flex;
       flex-wrap: wrap;
+      gap: var(--espacio-2xs);
     }
   }
 
@@ -75,7 +76,9 @@
     inline-size: 100%;
     text-align: center;
     align-items: center;
-    padding: var(--espacio-2xs) var(--espacio-xs);
+    padding: 0;
+    line-height: 1.25;
+    overflow-wrap: anywhere;
     text-decoration: none;
 
     &[aria-current="page"] {
