@@ -243,6 +243,7 @@
   .contenedor {
     inline-size: min(100% - 2 * var(--espacio-s), 75rem);
     margin-inline: auto;
+    min-inline-size: 0;
   }
   @media (min-width: 64em) {
     .contenedor {
@@ -373,6 +374,26 @@
     .pagina {
       padding-block-end: 0;
     }
+  }
+}
+@layer layout {
+  .desplazable {
+    min-inline-size: 0;
+    overflow-x: auto;
+    padding: var(--espacio-3xs);
+  }
+}
+@layer layout {
+  .formulario {
+    gap: var(--espacio-s);
+    min-inline-size: 0;
+  }
+  .formulario__texto {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 8rem;
+    padding: var(--espacio-xs);
+    resize: vertical;
   }
 }
 @layer components {

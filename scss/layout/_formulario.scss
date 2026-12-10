@@ -1,0 +1,16 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  .formulario {
+    gap: var(--espacio-s);
+    min-inline-size: 0;
+  }
+
+  .formulario__texto {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: 8rem;
+    padding: var(--espacio-xs);
+    resize: vertical;
+  }
+}
