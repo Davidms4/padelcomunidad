@@ -1,0 +1,11 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  .pagina {
+    display: grid;
+    grid-template-rows: auto 1fr auto;
+    min-block-size: 100dvh;
+
+    --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+  }
+}
