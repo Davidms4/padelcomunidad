@@ -5,7 +5,12 @@
     display: grid;
     grid-template-rows: auto 1fr auto;
     min-block-size: 100dvh;
+    padding-block-end: var(--altura-menu);
 
     --altura-menu: calc(2.75rem + 2 * var(--espacio-2xs));
+
+    @include desde("md") {
+      padding-block-end: 0;
+    }
   }
 }
