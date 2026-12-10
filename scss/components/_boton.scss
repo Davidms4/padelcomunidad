@@ -63,8 +63,9 @@
 
   .boton--peligro {
     background-color: var(--color-peligro);
+
     &:hover {
-      color: var(--color-sobre-peligro)
+      color: var(--color-sobre-peligro);
     }
   }
 }
