@@ -1,0 +1,12 @@
+@use "../abstracts" as *;
+
+@layer layout {
+  .turnos__lista {
+    display: grid;
+
+    // min() limita el mínimo al espacio disponible. Con solo 14rem,
+    // al ampliar el texto al 200% la tarjeta podría ser más ancha que su caja.
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr));
+    gap: var(--espacio-s);
+  }
+}

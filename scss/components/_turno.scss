@@ -64,6 +64,8 @@
 
   .turno__hora {
     grid-column: 2;
+
+    // El token usa clamp(): crece con el viewport, con límites en rem.
     font-size: var(--paso-1);
     font-weight: 700;
   }
