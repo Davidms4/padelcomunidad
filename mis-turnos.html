@@ -38,7 +38,7 @@
 
   <main id="contenido" class="contenedor">
     <h1>Mis turnos</h1>
-    <p>Aquí puedes consultar las reservas de tu vivienda.</p>
+    <p>Aquí puedes consultar las reservas de tu vivienda. Situación de ejemplo a las 17:00 del 19 de noviembre de 2026.</p>
 
     <div class="desplazable" role="region" aria-label="Tabla de mis reservas" tabindex="0">
     <table>
@@ -48,6 +48,7 @@
           <th scope="col">Fecha</th>
           <th scope="col">Hora</th>
           <th scope="col">Pista</th>
+          <th scope="col">Ocupación</th>
           <th scope="col">Acción</th>
         </tr>
       </thead>
@@ -56,17 +57,22 @@
           <td>19/11/2026</td>
           <td>18:00 – 19:00</td>
           <td>Central</td>
+          <td><span class="ocupacion" style="--ocupacion: 75%">3 de 4 plazas</span></td>
           <td>
-            <button class="boton boton--secundario" type="button"
-                    aria-label="Cancelar reserva del 19 de noviembre a las 18:00">
+            <button class="boton boton--secundario" type="button" disabled
+                    aria-label="Cancelar reserva del 19 de noviembre a las 18:00"
+                    aria-describedby="cancelacion-fuera-plazo">
               Cancelar
             </button>
+            <br>
+            <small id="cancelacion-fuera-plazo">Menos de 2 h para el inicio</small>
           </td>
         </tr>
         <tr>
           <td>20/11/2026</td>
           <td>09:00 – 10:00</td>
           <td>Central</td>
+          <td><span class="ocupacion" style="--ocupacion: 100%">4 de 4 plazas</span></td>
           <td>
             <button class="boton boton--secundario" type="button"
                     aria-label="Cancelar reserva del 20 de noviembre a las 09:00">
