@@ -83,18 +83,20 @@ Antes de guardar los cambios en un commit se ejecuta:
 npm run check
 ```
 
-## Fase 3: mediciones de main
+## Mediciones de main
 
 Mediciones realizadas en Chrome DevTools, con la página al inicio,
 calculando el área de main que intersecta con el viewport mediante
-getBoundingClientRect(). Todas están entre el 50 % y el 85 %.
+getBoundingClientRect(). Las filas de 390 × 844 se actualizaron en S09
+con el selector de tema en Sistema y Chrome en modo claro. Las demás
+conservan las mediciones de Fase 3. Todas están entre el 50 % y el 85 %.
 
 | Página | Viewport | Área de main | Evidencia |
 | --- | --- | --- | --- |
-| Turnos | 390 × 844 | 81,3 % | [Captura](docs/medidas/index-390.png) |
+| Turnos | 390 × 844 | 71,7 % | [Captura S09](docs/medidas/index-390-s09.png) |
 | Turnos | 768 × 1024 | 63,7 % | [Captura](docs/medidas/index-768.png) |
 | Turnos | 1440 × 900 | 59,0 % | [Captura](docs/medidas/index-1440.png) |
-| Confirmar reserva | 390 × 844 | 81,3 % | [Captura](docs/medidas/reserva-390.png) |
+| Confirmar reserva | 390 × 844 | 71,7 % | [Captura S09](docs/medidas/reserva-390-s09.png) |
 | Confirmar reserva | 768 × 1024 | 79,5 % | [Captura](docs/medidas/reserva-768.png) |
 | Confirmar reserva | 1440 × 900 | 68,7 % | [Captura](docs/medidas/reserva-1440.png) |
 
