@@ -12,3 +12,23 @@
     overflow-wrap: anywhere;
   }
 }
+
+$invitados-max: 3;
+
+@layer components {
+  .reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso {
+    display: none;
+  }
+
+  .reserva__formulario .aviso__total {
+    display: none;
+  }
+
+  // Genera un selector por importe, del 1 al máximo. Para admitir solo dos,
+  // cambia el máximo a 2 y retira del HTML la opción y el importe de 3.
+  @for $n from 1 through $invitados-max {
+    .reserva__formulario:has(:where([name="invitados"][value="#{$n}"]:checked)) .aviso__total--#{$n} {
+      display: inline;
+    }
+  }
+}

@@ -56,22 +56,22 @@
 
         <div class="invitados__opciones">
           <label class="invitados__opcion">
-            <input type="radio" name="invitados" value="0">
-            <span>0</span>
+            <input type="radio" id="invitados-0" name="invitados" value="0" checked>
+            <span>Ninguno</span>
           </label>
 
           <label class="invitados__opcion">
-            <input type="radio" name="invitados" value="1">
+            <input type="radio" id="invitados-1" name="invitados" value="1">
             <span>1</span>
           </label>
 
           <label class="invitados__opcion">
-            <input type="radio" name="invitados" value="2" checked>
+            <input type="radio" id="invitados-2" name="invitados" value="2">
             <span>2</span>
           </label>
 
           <label class="invitados__opcion">
-            <input type="radio" name="invitados" value="3">
+            <input type="radio" id="invitados-3" name="invitados" value="3">
             <span>3</span>
           </label>
         </div>
@@ -79,7 +79,11 @@
 
       <section class="aviso" aria-labelledby="pago">
         <h2 id="pago">Pago por Bizum</h2>
-        <p>Ejemplo para 2 invitados: 2 × 2,00 € = <strong>4,00 €</strong>.</p>
+        <p class="aviso__importe">Importe:
+          <output class="aviso__total aviso__total--1" for="invitados-1">2,00 €</output>
+          <output class="aviso__total aviso__total--2" for="invitados-2">4,00 €</output>
+          <output class="aviso__total aviso__total--3" for="invitados-3">6,00 €</output>
+        </p>
         <p>Teléfono de la comunidad: <strong>600 000 000</strong></p>
         <p>Realiza el pago antes de jugar e indica este concepto:</p>
         <p class="aviso__concepto"><code>PADEL 6A 1911</code></p>
