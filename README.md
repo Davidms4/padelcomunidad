@@ -103,6 +103,15 @@ conservan las mediciones de Fase 3. Todas están entre el 50 % y el 85 %.
 En móvil, este cálculo geométrico incluye la franja de main situada
 detrás del menú fijo inferior.
 
+## Fase 4: impresión del justificante
+
+Chrome con medio `print` y tema Oscuro seleccionado mostró el justificante
+en negro sobre blanco, con la dirección `normas.html` junto al enlace.
+El menú, el selector de tema y las acciones de pantalla quedan ocultos.
+
+- [Emulación de impresión a 390 px](docs/impresion/justificante-390.png)
+- [Emulación de impresión a 1440 px](docs/impresion/justificante-1440.png)
+
 ## Conflictos de cascada
 
 El conflicto 1, sobre la rejilla de la reserva en Fase 3, está descrito
