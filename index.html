@@ -34,10 +34,11 @@
     <p>Elige la fecha y un turno disponible. La pista abre de 08:00 a 22:00 y cada turno dura 60 minutos.</p>
 
     <form action="reserva.html" method="get">
-      <p>
+      <div class="campo">
         <label for="fecha">Fecha de la reserva</label>
         <input id="fecha" name="fecha" type="date" required>
-      </p>
+        <p class="campo__error">⚠ Elige una fecha para ver los turnos.</p>
+      </div>
 
       <fieldset>
         <legend>Pista</legend>

@@ -189,3 +189,10 @@ reutilizan esos tokens en lugar de definir tamaños independientes.
 
 He descartado utilizar un único tamaño fijo para todas las pantallas,
 porque la escala fluida aprovecha mejor el espacio disponible.
+
+## Fase 4 · Asistencia de IA
+
+Codex (OpenAI) asistió en la lectura del enunciado, la integración de Incidencias,
+los cambios de HTML y Sass de S08 y las comprobaciones en Chrome. El trabajo sigue
+la plantilla de la profesora, la Fase 3 del repositorio y la ficha de Las Dunas.
+David Marimon revisa cada bloque antes de autorizar su commit y publicación.

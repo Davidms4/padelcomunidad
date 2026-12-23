@@ -85,12 +85,11 @@
         <p class="aviso__concepto"><code>PADEL 6A 1911</code></p>
       </section>
 
-      <p>
-        <label>
-          <input type="checkbox" name="normas" value="aceptadas" required>
-          He leído y acepto las <a href="normas.html">normas de uso</a>.
-        </label>
-      </p>
+      <div class="campo">
+        <label><input type="checkbox" name="normas" value="aceptadas" required> He leído y acepto las normas de uso.</label>
+        <a href="normas.html">Consultar las normas de uso</a>
+        <p class="campo__error">⚠ Acepta las normas de uso para confirmar la reserva.</p>
+      </div>
 
       <button class="boton" type="submit">Confirmar reserva</button>
     </form>

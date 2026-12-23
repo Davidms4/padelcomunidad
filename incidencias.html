@@ -34,20 +34,15 @@
     <p>Describe el problema de la pista. Este formulario es una demostración: no envía avisos reales.</p>
 
     <form class="formulario" action="incidencias.html" method="get">
-      <fieldset>
+      <fieldset class="campo">
         <legend>Tipo de incidencia</legend>
 
-        <label for="estado">Estado de la pista</label>
-        <input type="radio" id="estado" name="incidencia" value="estado">
+        <label><input type="radio" name="incidencia" value="estado" required> Estado de la pista</label>
+        <label><input type="radio" name="incidencia" value="iluminacion"> Iluminación o acceso</label>
+        <label><input type="radio" name="incidencia" value="reserva"> Reserva o pago</label>
+        <label><input type="radio" name="incidencia" value="queja"> Queja de convivencia</label>
 
-        <label for="iluminacion">Iluminación o acceso</label>
-        <input type="radio" id="iluminacion" name="incidencia" value="iluminacion">
-
-        <label for="reserva">Reserva o pago</label>
-        <input type="radio" id="reserva" name="incidencia" value="reserva">
-
-        <label for="queja">Queja de convivencia</label>
-        <input type="radio" id="queja" name="incidencia" value="queja">
+        <p class="campo__error">⚠ Elige el tipo de incidencia.</p>
       </fieldset>
 
       <label for="pista">Pista afectada</label>
@@ -56,17 +51,23 @@
       <label for="fecha">Fecha</label>
       <input type="date" id="fecha" name="fecha">
 
-      <label for="descripcion">Descripción</label>
-      <textarea class="formulario__texto" rows="5" name="descripcion" id="descripcion"></textarea>
+      <div class="campo">
+        <label for="descripcion">Descripción</label>
+        <textarea class="formulario__texto" rows="5" name="descripcion" id="descripcion" required></textarea>
+        <p class="campo__error">⚠ Describe qué ocurrió en la pista.</p>
+      </div>
 
-      <label for="correo">Correo para la respuesta</label>
-      <input type="email" id="correo" name="correo">
+      <div class="campo campo--correo">
+        <label for="correo">Correo para la respuesta (opcional)</label>
+        <input type="email" id="correo" name="correo">
+        <p class="campo__error">⚠ Escribe una dirección completa, por ejemplo nombre@ejemplo.com, o deja el campo vacío.</p>
+      </div>
 
-      <fieldset>
+      <fieldset class="campo">
         <legend>Privacidad</legend>
         <p>Consulta la <a href="privacidad.html#incidencias">política de privacidad de incidencias</a>.</p>
-        <label for="privacidad">He leído y acepto la política de privacidad.</label>
-        <input type="checkbox" id="privacidad" name="privacidad" required>
+        <label><input type="checkbox" id="privacidad" name="privacidad" required> He leído y acepto la política de privacidad.</label>
+        <p class="campo__error">⚠ Acepta la política de privacidad para enviar el formulario.</p>
       </fieldset>
 
       <button class="boton" type="submit">Enviar</button>
