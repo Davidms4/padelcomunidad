@@ -159,8 +159,8 @@ secciones principales, asumiendo que ocupa parte del viewport.
 ### Mediciones
 
 Las seis mediciones de Turnos y Confirmar reserva están documentadas
-en el README, con capturas en docs/medidas. Los resultados están
-entre el 59,0 % y el 81,3 %, dentro del intervalo solicitado.
+en el README, con capturas en docs/medidas. En S09, las dos páginas
+ocupan el 71,7 % del viewport de 390 × 844 con el selector de tema.
 
 ### Cascada y especificidad
 
@@ -192,15 +192,24 @@ porque la escala fluida aprovecha mejor el espacio disponible.
 
 ## Fase 4 · Hojas alternativas
 
+El tema cambia el valor que `light-dark()` toma para los tokens de
+color. Los componentes conservan sus reglas y leen el mismo token
+en los dos temas.
+
 El selector parte de Sistema en cada página para respetar la preferencia del
 dispositivo. La elección manual de Claro u Oscuro afecta a la página abierta.
 Al navegar hay que repetirla, lo que reduce la flexibilidad y eficiencia de
 uso, una de las heurísticas de Nielsen.
 
+En papel se mantienen los datos de la reserva y el contacto de la
+comunidad. Se ocultan el menú, el selector, el salto y los botones,
+que son controles de pantalla. Se quitan los fondos de cabecera y pie
+para ahorrar tinta y se añade la dirección a los enlaces de contenido.
+
 ## Fase 4 · Asistencia de IA
 
-Codex (OpenAI) asistió en la lectura del enunciado, la integración de Incidencias,
-los cambios de HTML y Sass de S08 y del selector de tema de S09, y las
-comprobaciones y mediciones en Chrome. El trabajo sigue la plantilla de la
-profesora, la Fase 3 del repositorio y la ficha de Las Dunas. David Marimon
-revisa cada bloque antes de autorizar su commit y publicación.
+Codex (OpenAI) asistió en la lectura del enunciado, los cambios de HTML y
+Sass, la redacción de la documentación y las comprobaciones en Chrome,
+incluidas las mediciones y la impresión del justificante. El trabajo sigue
+la plantilla de la profesora, la Fase 3 y la ficha de Las Dunas. David
+Marimon revisa cada bloque antes de autorizar su commit y publicación.

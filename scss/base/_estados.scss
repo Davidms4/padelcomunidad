@@ -5,6 +5,11 @@
     @include foco-visible;
   }
 
+  // El navegador puede situar el foco en una parte interna del campo.
+  input:where([type="date"]):focus-within {
+    @include foco-visible;
+  }
+
   :disabled {
     cursor: not-allowed;
   }

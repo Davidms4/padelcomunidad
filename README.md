@@ -50,6 +50,7 @@ Para consultar los componentes y los tokens, abre guia.html.
 | `scss/base/` | Estilos generales de las etiquetas HTML |
 | `scss/layout/` | Navegación, contenedores y distribuciones adaptables |
 | `scss/components/` | Botones, turnos y otros componentes |
+| `scss/themes/` | Hoja alternativa de impresión |
 | `scss/utilities/` | Clases de utilidad |
 | `css/estilos.css` | CSS generado; no se modifica manualmente |
 | `docs/` | Decisiones, comprobaciones y evidencias |
@@ -111,6 +112,7 @@ El menú, el selector de tema y las acciones de pantalla quedan ocultos.
 
 - [Emulación de impresión a 390 px](docs/impresion/justificante-390.png)
 - [Emulación de impresión a 1440 px](docs/impresion/justificante-1440.png)
+- [Justificante impreso en una página A4](docs/justificante.pdf)
 
 ## Conflictos de cascada
 
@@ -137,3 +139,22 @@ En Chrome comprobé los dos cambios temporales.
   y la regla general tienen `(0,2,0)` y están en `components`. Ganó
   `display: none` por aparecer después. Restauré el bucle al final y
   volví a comprobar que se muestra el importe.
+
+### Conflicto 3 · Impresión con el tema Oscuro
+
+| Selector | Especificidad | Capa | Declaración |
+| --- | --- | --- | --- |
+| `:where(:root:has([name="tema"][value="oscuro"]:checked))` | `(0,0,0)` | `tokens` | `color-scheme: dark` |
+| `:root` dentro de `@media print` | `(0,1,0)` | `impresion` | `color-scheme: light` |
+
+Al imprimir, gana `impresion` porque su capa está después de `tokens`.
+También sustituye los tokens de color por los del papel. Chrome mantuvo
+Oscuro seleccionado mientras imprimía en negro sobre blanco.
+
+## Estilos en línea
+
+En las páginas del portal se usa `style="--ocupacion: 75%"` para pasar a
+la barra el porcentaje de cada reserva. El SCSS decide cómo dibujarla
+y obtiene sus colores de los tokens. Escribir `width` y `background`
+en cada fila mezclaría ese dato con la presentación y duplicaría estilos
+que deben ser comunes. La guía usa el mismo mecanismo para sus muestras.

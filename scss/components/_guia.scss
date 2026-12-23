@@ -4,7 +4,7 @@
 // tipográfica y el espaciado a partir de los propios tokens.
 // La muestra recibe su valor por una Custom Property en línea:
 //   <span class="muestra" style="--muestra: var(--color-acento)"></span>
-// Es el ÚNICO uso legítimo de style="" en el proyecto (RA2 · CE b).
+// El CSS decide cómo se presenta el valor de cada muestra.
 // =============================================================
 @use "../abstracts" as *;
 
