@@ -13,6 +13,7 @@
     --color-acento-tenue: light-dark(#f8e3fb, #1e0f21);
     --color-exito: light-dark(#047857, #6ee7b7);
     --color-exito-tenue: light-dark(#ecfdf5, #022c22);
+    --color-error: light-dark(#a52124, #fda4a4);
     --color-foco: light-dark(#635166, #bea9c0);
     --color-peligro: light-dark(#94a3b8, #bea9c0);
     --color-sobre-peligro: light-dark(#6ee7b7, #6ee7b7);

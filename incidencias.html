@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Incidencias · Pádel Las Dunas</title>
+  <title>Incidencias · Pádel Las Dunas</title>
   <link rel="stylesheet" href="css/estilos.css">
 </head>
 <body class="pagina">
@@ -33,45 +33,45 @@
     <h1>Comunicar una incidencia</h1>
     <p>Describe el problema de la pista. Este formulario es una demostración: no envía avisos reales.</p>
 
-    <form class="formulario" action="incidencia.html" method="get">
-        <fieldset>
-            <legend>Tipo de incidencia</legend>
+    <form class="formulario" action="incidencias.html" method="get">
+      <fieldset>
+        <legend>Tipo de incidencia</legend>
 
-            <label for="estado">Estado de la pista</label>
-            <input type="radio" id="estado" name="incidencia" value="estado">
+        <label for="estado">Estado de la pista</label>
+        <input type="radio" id="estado" name="incidencia" value="estado">
 
-            <label for="iluminacion">Iluminación o acceso</label>
-            <input type="radio" id="iluminacion" name="incidencia" value="iluminacion">
+        <label for="iluminacion">Iluminación o acceso</label>
+        <input type="radio" id="iluminacion" name="incidencia" value="iluminacion">
 
-            <label for="reserva">Reserva o pago</label>
-            <input type="radio" id="reserva" name="incidencia" value="reserva">
+        <label for="reserva">Reserva o pago</label>
+        <input type="radio" id="reserva" name="incidencia" value="reserva">
 
-            <label for="queja">Queja de convivencia</label>
-            <input type="radio" id="queja" name="incidencia" value="queja">
-        </fieldset>
+        <label for="queja">Queja de convivencia</label>
+        <input type="radio" id="queja" name="incidencia" value="queja">
+      </fieldset>
 
-        <label for="pista">Pista afectada</label>
-        <input type="text" id="pista" name="pista">
+      <label for="pista">Pista afectada</label>
+      <input type="text" id="pista" name="pista">
 
-        <label for="fecha">Fecha</label>
-        <input type="date" id="fecha" name="fecha">
+      <label for="fecha">Fecha</label>
+      <input type="date" id="fecha" name="fecha">
 
-        <label for="descripcion">Descripción</label>
-        <textarea class="formulario__texto" rows="5" name="descripcion" id="descripcion"></textarea>
+      <label for="descripcion">Descripción</label>
+      <textarea class="formulario__texto" rows="5" name="descripcion" id="descripcion"></textarea>
 
-        <label for="correo">Correo para la respuesta</label>
-        <input type="email" id="correo" name="correo">
+      <label for="correo">Correo para la respuesta</label>
+      <input type="email" id="correo" name="correo">
 
-        <fieldset>
-            <legend>Privacidad</legend>
-            <label for="privacidad">Aceptar términos y condiciones</label>
-            <input type="checkbox" id="privacidad" name="privacidad" required>
-        </fieldset>
+      <fieldset>
+        <legend>Privacidad</legend>
+        <p>Consulta la <a href="privacidad.html#incidencias">política de privacidad de incidencias</a>.</p>
+        <label for="privacidad">He leído y acepto la política de privacidad.</label>
+        <input type="checkbox" id="privacidad" name="privacidad" required>
+      </fieldset>
 
-        <button class="boton" type="submit">Enviar</button>
-        <button type="reset" class="boton boton--peligro">Borrar formulario</button>
+      <button class="boton" type="submit">Enviar</button>
+      <button type="reset" class="boton boton--peligro">Borrar formulario</button>
     </form>
-    
   </main>
 
   <footer class="pie">
@@ -89,7 +89,7 @@
           <li><a href="aviso-legal.html">Aviso legal</a></li>
           <li><a href="privacidad.html">Privacidad</a></li>
           <li><a href="normas.html">Normas de uso</a></li>
-          <li><a href="incidencia.html">Incidencias</a></li>
+          <li><a href="incidencias.html" aria-current="page">Incidencias</a></li>
         </ul>
       </nav>
 

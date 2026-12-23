@@ -38,6 +38,9 @@ $primitivos: (
   "exito-300": #6ee7b7,
   "exito-700": #047857,
   "exito-950": #022c22,
+
+  "error-700": #a52124,
+  "error-300": #fda4a4,
 );
 
 // -------------------------------------------------------------
@@ -59,6 +62,7 @@ $tema: (
   "acento-tenue": ("acento-50", "acento-950"),
   "exito": ("exito-700", "exito-300"),
   "exito-tenue": ("exito-50", "exito-950"),
+  "error": ("error-700", "error-300"),
   "foco": ("acento-700", "acento-400"),
   "peligro": ("neutro-400", "acento-400"),
   "sobre-peligro": ("exito-300", "exito-300"),
@@ -81,6 +85,8 @@ $pares-contraste: (
   ("sobre-acento", "acento-hover", 4.5),
   ("acento", "acento-tenue", 4.5),
   ("exito", "exito-tenue", 4.5),
+  ("error", "fondo", 4.5),
+  ("error", "superficie", 4.5),
   ("borde-control", "superficie", 3),
   ("foco", "fondo", 3),
 );
