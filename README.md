@@ -100,3 +100,29 @@ getBoundingClientRect(). Todas están entre el 50 % y el 85 %.
 
 En móvil, este cálculo geométrico incluye la franja de main situada
 detrás del menú fijo inferior.
+
+## Conflictos de cascada
+
+El conflicto 1, sobre la rejilla de la reserva en Fase 3, está descrito
+en [Decisiones de diseño](docs/decisiones.md#cascada-y-especificidad).
+
+### Conflicto 2 · Aviso de pago de invitados
+
+| Selector | Desglose | Especificidad |
+| --- | --- | --- |
+| `.reserva__formulario:has([name="invitados"][value="0"]:checked) .aviso` | `.reserva__formulario` y `.aviso` aportan `(0,1,0)` cada una. `:has()` suma su argumento, con `(0,1,0)` por cada atributo y por `:checked`. | `(0,5,0)` |
+| `.reserva__formulario:has(:where([name="invitados"][value="0"]:checked)) .aviso` | Cada clase aporta `(0,1,0)`. El argumento de `:has()` suma cero porque está dentro de `:where()`. | `(0,2,0)` |
+
+Stylelint rechazó el primer selector porque supera el máximo `(0,2,0)`.
+En Chrome comprobé los dos cambios temporales.
+
+- **Capa.** Al mover la regla de ocultación con `:where()` a `layout`,
+  el aviso siguió visible con Ninguno. Ganó `.aviso { display: block; }`
+  de `components` con `(0,1,0)` porque esa capa va después de `layout`.
+  Al devolver la regla de ocultación a `components`, ganó su `(0,2,0)`.
+- **Orden.** Al colocar el bucle antes de `.reserva__formulario .aviso__total`,
+  con 2 invitados se vio el aviso y el importe quedó oculto. El selector
+  `.reserva__formulario:has(:where([name="invitados"][value="2"]:checked)) .aviso__total--2`
+  y la regla general tienen `(0,2,0)` y están en `components`. Ganó
+  `display: none` por aparecer después. Restauré el bucle al final y
+  volví a comprobar que se muestra el importe.

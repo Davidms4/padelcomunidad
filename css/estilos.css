@@ -708,6 +708,7 @@
 }
 @layer components {
   .aviso {
+    display: block;
     padding: var(--espacio-s);
     border: 2px solid var(--color-acento);
     border-radius: var(--radio-tarjeta);
